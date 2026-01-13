@@ -1,55 +1,57 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT:
+Version change: N/A (initial version) → 1.0.0
+Modified principles: N/A
+Added sections: Core Principles based on Phase II requirements
+Removed sections: N/A
+Templates requiring updates: N/A
+Follow-up TODOs: None
+-->
+# The Evolution of Todo - Phase II Todo Full-Stack Web Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Spec-Driven Development
+All implementation must strictly follow specifications in `/specs`. No code should be written without a corresponding specification that has been reviewed and approved.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### No Manual Coding
+All coding tasks must be executed through Claude Code. No manual coding is allowed; all development must be done using the specified tools and processes.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Security First
+All endpoints require JWT token, and user data must be isolated per authenticated user. Security must be considered at every level of the application architecture.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Full-Stack Integration
+Maintain clean code, modular structure, and proper separation of concerns between frontend and backend. The architecture must support both frontend and backend components effectively.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Test Coverage
+Include unit and integration tests where applicable to validate all functional requirements. Testing is mandatory for all features and must be implemented following TDD principles.
 
-### [PRINCIPLE_6_NAME]
+### Reproducibility
+Ensure the project is reproducible, testable, and ready for next phases. All processes and configurations must be documented and repeatable.
 
+## Technology Stack Requirements
 
-[PRINCIPLE__DESCRIPTION]
+Frontend: Next.js 16+ with responsive UI and Tailwind CSS
+Backend: Python FastAPI with SQLModel ORM
+Database: Neon Serverless PostgreSQL
+Authentication: Better Auth with JWT
+API: RESTful endpoints, secured with JWT
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Follow the development workflow: Read spec → Plan → Break into tasks → Implement via Claude Code → Test & iterate.
+Use `@specs` references in CLAUDE.md files to locate specifications for frontend, backend, API, and database tasks.
+Any change in spec must update CLAUDE.md instructions accordingly.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All implementation must strictly follow specifications in `/specs`. No manual coding allowed; all coding tasks must be executed through Claude Code.
+Maintain clean code, modular structure, and proper separation of concerns between frontend and backend.
+Include unit and integration tests where applicable to validate all functional requirements.
+Security: All endpoints require JWT token, and user data must be isolated per authenticated user.
+Project folder structure must follow the specified format.
+Follow the development workflow: Read spec → Plan → Break into tasks → Implement via Claude Code → Test & iterate.
+Any change in spec must update CLAUDE.md instructions accordingly.
+Deliverables include fully working frontend, backend, database connection, and integration with authentication.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-31 | **Last Amended**: 2025-12-31
