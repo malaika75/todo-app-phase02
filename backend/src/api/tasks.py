@@ -2,12 +2,13 @@ from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlmodel import Session
 from typing import Any, List
 from uuid import UUID
-from ..database import get_session
-from ..models.task import Task, TaskCreate, TaskRead, TaskUpdate
-from ..models.user import User
-from ..auth import get_current_user
-from ..services.task_service import create_task, get_tasks, get_task, update_task, delete_task, get_tasks_with_filters
-from ..logging_config import get_logger
+
+from src.database import get_session
+from src.models.task import TaskRead, TaskCreate, TaskUpdate
+from src.models.user import User
+from src.auth import get_current_user
+from src.services.task_service import task_service  # ✅ Updated import
+from src.logging_config import get_logger
 
 logger = get_logger(__name__)
 
@@ -30,8 +31,7 @@ def read_tasks(
 
     logger.info(f"Fetching tasks for user: {user_id} with filters - status: {status}, search: {search}")
 
-    # Use the enhanced function with filters
-    tasks = get_tasks_with_filters(session, user_id, status, search)
+    tasks = task_service.get_tasks_with_filters(session, user_id, status, search)  # ✅ Use class instance
     return tasks
 
 
@@ -49,7 +49,7 @@ def create_new_task(
         )
 
     logger.info(f"Creating new task for user: {user_id}")
-    db_task = create_task(session, task, user_id)
+    db_task = task_service.create_task(session, task, user_id)  # ✅ Use class instance
     return db_task
 
 
@@ -67,7 +67,7 @@ def read_task(
         )
 
     logger.info(f"Fetching task {id} for user: {user_id}")
-    task = get_task(session, id, user_id)
+    task = task_service.get_task(session, id, user_id)  # ✅ Use class instance
     if not task:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -91,7 +91,7 @@ def update_existing_task(
         )
 
     logger.info(f"Updating task {id} for user: {user_id}")
-    updated_task = update_task(session, id, user_id, task)
+    updated_task = task_service.update_task(session, id, user_id, task)  # ✅ Use class instance
     if not updated_task:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -114,7 +114,7 @@ def delete_existing_task(
         )
 
     logger.info(f"Deleting task {id} for user: {user_id}")
-    deleted = delete_task(session, id, user_id)
+    deleted = task_service.delete_task(session, id, user_id)  # ✅ Use class instance
     if not deleted:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

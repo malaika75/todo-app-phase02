@@ -2,13 +2,16 @@ import os
 from sqlalchemy import create_engine
 from sqlalchemy.exc import SQLAlchemyError
 
-# Set the environment variable for the database URL
-os.environ['DATABASE_URL'] = 'postgresql://neondb_owner:npg_x2R4PlQjJvia@ep-morning-pond-ahuy85rx-pooler.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'
-
-# Get the database URL from environment
+# Get the database URL from environment - DO NOT hardcode credentials
 database_url = os.environ.get('DATABASE_URL')
 
-print(f"Testing database connection to: {database_url}")
+if not database_url:
+    print("ERROR: DATABASE_URL environment variable not set.")
+    print("Please set your DATABASE_URL as an environment variable:")
+    print("export DATABASE_URL='your_postgresql_connection_string'")
+    exit(1)
+
+print(f"Testing database connection...")
 
 try:
     # Create engine

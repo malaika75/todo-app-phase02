@@ -12,6 +12,9 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "..", "src"))
 from models.user import User
 from models.task import Task
 from models.auth_token import AuthToken
+from models_phase3.conversation import Conversation
+from models_phase3.message import Message
+from models_phase3.agent_log import AgentExecutionLog
 from config import settings
 
 # this is the Alembic Config object, which provides

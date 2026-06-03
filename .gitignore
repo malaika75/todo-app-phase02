@@ -1,44 +1,84 @@
 # Python
 __pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+env/
+ENV/
+.venv/
+.env
+.python-version
+.pytest_cache/
+.coverage
+htmlcov/
+.coversnap/
+.tox/
+.nox/
 *.pyc
 *.pyo
 *.pyd
-.Python
-env/
-venv/
-.venv/
 pip-log.txt
 pip-delete-this-directory.txt
-.tox/
-.coverage
-.coverage.*
 .cache
 nosetests.xml
 coverage.xml
 *.cover
-*.log
 .git/modules/
-.pytest_cache/
 .hypothesis/
+
+# FastAPI / Uvicorn
+*.db
+*.db-journal
+uvicorn_error.log
+access.log
+
+# Alembic
+alembic/versions/
+
+# Environment variables
+.env*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Icon?
+Desktop.ini
 
 # Node.js
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnp/
+.pnp
 .pnp.js
 .next/
-.nuxt/
-dist/
-build/
-.nyc_output
+out/
 coverage/
-*.lcov
-
-# Environment variables
-.env*
-!.env.example
+*.tsbuildinfo
+.nyc_output
+.nyc_output/
 
 # IDE
 .vscode/
@@ -46,16 +86,81 @@ coverage/
 *.swp
 *.swo
 *~
-.DS_Store
-Thumbs.db
 
-# OS
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-Icon?
-```
+# Editor
+.history/
+.bookmarks
+.atom/
+.cache/
+.metadata
+.tern-port
+.tern-project
+.vs/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+cov.cobertura.xml
+junit.xml
+
+# Dependency directories
+jspm_packages/
+
+# TypeScript
+*.tsbuildinfo
+*.ctsm
+*.cts
+*.mts
+*.mtsm
+
+# Next.js
+.next/
+out/
+dist/
+build/
+
+# Testing
+test/
+tests/
+__tests__/
+coverage/
+.nyc_output/
+
+# Secrets
+secrets/
+*.key
+*.pem
+*.crt
+*.cert
+*.secret
+
+# Local configuration
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Docker
+.dockerignore
+*.dockerignore
+
+# Backup files
+*~
+*.bak
+*.backup
+*.old
+*.orig
+*.tmp
+*.temp

@@ -1,8 +1,8 @@
 from sqlmodel import Session
 from typing import Optional
 from uuid import UUID
-from ..models.user import User, UserCreate
-from ..auth import get_password_hash, verify_password
+from src.models.user import User, UserCreate
+from src.auth import get_password_hash, verify_password
 
 
 def create_user(session: Session, user: UserCreate) -> User:

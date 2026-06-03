@@ -6,25 +6,25 @@ class ApiService {
 
   // Get the authentication token
   getToken() {
-  // Optionally fallback to sessionStorage if localStorage empty
-  return localStorage.getItem('token') || sessionStorage.getItem('token');
-}
-
-async login(email, password) {
-  const response = await this.request('/api/auth/login', {
-    method: 'POST',
-    body: { email, password },
-  });
-
-  if (response && response.access_token) {
-    localStorage.setItem('token', response.access_token);
-    sessionStorage.setItem('token', response.access_token); // backup
+    // Optionally fallback to sessionStorage if localStorage empty
+    return localStorage.getItem('token') || sessionStorage.getItem('token');
   }
 
-  return response;
-}
+  // Get headers for API requests
+  getHeaders() {
+    const headers = {
+      'Content-Type': 'application/json',
+    };
 
-async request(endpoint, options = {}) {
+    const token = this.getToken();
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    return headers;
+  }
+
+  async request(endpoint, options = {}) {
   const url = `${this.baseURL}${endpoint}`;
   const headers = this.getHeaders();
 

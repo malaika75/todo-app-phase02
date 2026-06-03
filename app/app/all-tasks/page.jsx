@@ -150,8 +150,23 @@ export default function AllTasksPage() {
 
   // Format date helper
   const formatDate = (dateString) => {
+    if (!dateString) return 'Just now';
     const date = new Date(dateString);
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const now = new Date();
+    const diffInHours = (now - date) / (1000 * 60 * 60);
+
+    // If less than 24 hours ago, show relative time
+    if (diffInHours < 24) {
+      return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // Otherwise show date and time
+    return date.toLocaleString([], {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
   };
 
   if (loading && !user) {

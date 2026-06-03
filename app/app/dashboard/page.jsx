@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import apiService from '../../services/api';
+import ChatInterface from '../../components/ChatInterface';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -191,8 +192,23 @@ export default function DashboardPage() {
 
   // Format date helper
   const formatDate = (dateString) => {
+    if (!dateString) return 'Just now';
     const date = new Date(dateString);
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const now = new Date();
+    const diffInHours = (now - date) / (1000 * 60 * 60);
+
+    // If less than 24 hours ago, show relative time
+    if (diffInHours < 24) {
+      return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // Otherwise show date and time
+    return date.toLocaleString([], {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
   };
 
   return (
@@ -517,6 +533,9 @@ export default function DashboardPage() {
             </div>
           </div>
         </main>
+
+        {/* Include the ChatInterface component */}
+        <ChatInterface />
       </div>
     </div>
   );

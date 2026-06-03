@@ -3,12 +3,12 @@ from sqlmodel import Session, select
 from typing import Any
 from datetime import timedelta
 
-from ..database import get_session
-from ..models.user import User, UserCreate, UserRead
-from ..services.auth import create_user, authenticate_user_service
-from ..auth import create_access_token
-from ..config import settings
-from ..logging_config import get_logger
+from src.database import get_session
+from src.models.user import User, UserCreate, UserRead
+from src.services.auth import create_user, authenticate_user_service
+from src.auth import create_access_token
+from src.config import settings
+from src.logging_config import get_logger
 
 logger = get_logger(__name__)
 

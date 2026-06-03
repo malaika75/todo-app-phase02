@@ -6,11 +6,11 @@ from passlib.context import CryptContext
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from jose import JWTError, jwt
-from .config import settings
-from .models.user import User
-from .database import get_session
+from src.config import settings
+from src.models.user import User
+from src.database import get_session
 from sqlmodel import Session
-from .logging_config import get_logger
+from src.logging_config import get_logger
 
 logger = get_logger(__name__)
 
@@ -87,6 +87,26 @@ def get_current_user(
 
 
 # ------------------ AUTHENTICATION ------------------
+def verify_token(token: str) -> dict:
+    """
+    Verify and decode a JWT token.
+
+    Args:
+        token: JWT token to verify
+
+    Returns:
+        dict: Decoded token payload
+
+    Raises:
+        JWTError: If the token is invalid
+    """
+    try:
+        payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])
+        return payload
+    except JWTError:
+        raise
+
+
 def authenticate_user(session: Session, email: str, password: str) -> Optional[User]:
     from .services.auth import get_user_by_email
     user = get_user_by_email(session, email)

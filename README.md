@@ -12,6 +12,10 @@ A full-stack todo web application with user authentication, task management, and
 - Secure API endpoints
 - Modern UI with smooth transitions
 - Real-time task management
+- AI-powered chatbot for task management
+- Natural language processing for task creation and management
+- Conversational interface for task operations
+- Persistent conversation history per user
 
 ## Tech Stack
 
@@ -95,12 +99,26 @@ npm run dev
 - `PUT /api/{user_id}/tasks/{id}` - Update task
 - `DELETE /api/{user_id}/tasks/{id}` - Delete task
 
+### Chat
+- `POST /api/chat/` - Send message to AI chatbot and receive response
+- `GET /api/chat/conversations` - Get user's conversation history
+- `GET /api/chat/conversation/{conversation_id}/messages` - Get messages from a specific conversation
+
 ## Frontend Pages
 
 - `/` - Landing page
 - `/login` - Login page with modern design
 - `/signup` - Registration page with modern design
-- `/dashboard` - Dashboard with task management
+- `/dashboard` - Dashboard with task management and integrated AI chatbot
+
+## AI Chat Interface
+
+- Floating chat button available on all authenticated pages
+- ChatGPT-style interface accessible from the dashboard
+- Natural language processing for task management
+- Real-time conversation with AI assistant
+- Support for task creation, listing, updating, and completion via chat
+- Persistent conversation history
 
 ## Architecture
 
@@ -111,6 +129,9 @@ The application follows a clean architecture with separation of concerns:
 - **API**: Route definitions and request handling
 - **App Router**: Modern Next.js page structure
 - **Services**: API service for backend integration
+- **AI Agents**: Subagent architecture for natural language processing
+- **MCP Tools**: Safe operations gateway for task management
+- **Conversation Models**: Persistent chat history storage
 
 ## Security
 
@@ -125,4 +146,9 @@ The application follows a clean architecture with separation of concerns:
 # Backend tests
 cd backend
 pytest
+
+# Test AI chatbot functionality
+# 1. Register and login to get authentication token
+# 2. Use POST /api/chat/ endpoint to interact with the AI assistant
+# 3. Verify task creation, listing, updating, and completion via chat
 ```
